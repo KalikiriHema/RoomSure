@@ -1,0 +1,344 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  SEEKER
+  OWNER
+  WARDEN
+  SUPER_ADMIN
+}
+
+enum PropertyType {
+  PG
+  HOTEL
+  APARTMENT
+}
+
+enum GenderType {
+  MEN
+  WOMEN
+  COLIVE
+}
+
+enum RoomType {
+  SINGLE
+  DOUBLE
+  TRIPLE
+  HOTEL_ROOM
+}
+
+enum BedStatus {
+  AVAILABLE
+  OCCUPIED
+  NOTICE_PERIOD
+  BLOCKED
+}
+
+enum BookingStatus {
+  PENDING_CONFIRMATION
+  CONFIRMED
+  REJECTED
+  EXPIRED
+  CANCELLED
+}
+
+enum TenancyStatus {
+  ACTIVE
+  NOTICE
+  MOVED_OUT
+}
+
+enum InvoiceStatus {
+  UNPAID
+  PARTIAL
+  PAID
+}
+
+enum TicketCategory {
+  WIFI
+  PLUMBING
+  HOUSEKEEPING
+  ELECTRICITY
+  OTHER
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+}
+
+enum PaymentMode {
+  ONLINE
+  CASH
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String   @unique
+  email        String?  @unique
+  passwordHash String?
+  role         UserRole @default(SEEKER)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  ownedProperties     Property[]         @relation("OwnerProperties")
+  wardenAssignments   WardenAssignment[] @relation("WardenUser")
+  assignedWardens     WardenAssignment[] @relation("AssignedByOwner")
+  capturedMedia       Media[]
+  seekerBookings      Booking[]          @relation("SeekerBookings")
+  confirmedBookings   Booking[]          @relation("ConfirmedByUser")
+  tenancies           Tenancy[]
+  collectedInvoices   Invoice[]          @relation("CollectedByUser")
+  reviews             Review[]
+}
+
+model WardenAssignment {
+  id                String   @id @default(cuid())
+  wardenId          String
+  propertyId        String
+  assignedByOwnerId String
+  createdAt         DateTime @default(now())
+
+  warden          User     @relation("WardenUser", fields: [wardenId], references: [id], onDelete: Cascade)
+  property        Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  assignedByOwner User     @relation("AssignedByOwner", fields: [assignedByOwnerId], references: [id], onDelete: Cascade)
+
+  @@unique([wardenId, propertyId])
+  @@index([propertyId])
+}
+
+model SupportTicket {
+  id          String         @id @default(cuid())
+  tenancyId   String
+  propertyId  String
+  category    TicketCategory
+  description String
+  status      TicketStatus   @default(OPEN)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  tenancy Tenancy @relation(fields: [tenancyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId, status])
+}
+
+model Referral {
+  id             String   @id @default(cuid())
+  referrerUserId String
+  referredPhone  String
+  rewardAmount   Int      @default(500)
+  status         String   @default("PENDING") // PENDING | CREDITED
+  createdAt      DateTime @default(now())
+
+  @@index([referrerUserId])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  actorId     String
+  actorRole   UserRole
+  action      String
+  entityType  String
+  entityId    String
+  beforeState Json?
+  afterState  Json?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+}
+
+model Property {
+  id                String       @id @default(cuid())
+  ownerId           String
+  type              PropertyType
+  genderType        GenderType?  // MEN, WOMEN, COLIVE (for PGs)
+  name              String
+  address           String
+  city              String
+  lat               Float?
+  lng               Float?
+  billingResetDay   Int          @default(1) // 1, 5, 10, or 0 for JOIN_DATE
+  gracePeriodDays   Int          @default(3)
+  razorpayAccountId String?
+  isVerified        Boolean      @default(false)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  owner             User               @relation("OwnerProperties", fields: [ownerId], references: [id], onDelete: Cascade)
+  stayTerms         StayTerms?
+  media             Media[]
+  floors            Floor[]
+  wardenAssignments WardenAssignment[]
+  bookings          Booking[]
+  tenancies         Tenancy[]
+  reviews           Review[]
+
+  @@index([ownerId])
+  @@index([type, city])
+}
+
+model StayTerms {
+  id               String   @id @default(cuid())
+  propertyId       String   @unique
+  monthlyRent      Int
+  securityDeposit  Int
+  registrationFee  Int      @default(0)
+  noticePeriodDays Int      @default(30)
+  lockInMonths     Int      @default(0)
+  extraChargesJson Json?
+  updatedAt        DateTime @updatedAt
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+}
+
+model Media {
+  id               String   @id @default(cuid())
+  propertyId       String
+  url              String
+  capturedAtUtc    DateTime @default(now())
+  capturedByUserId String
+  isLiveCamera     Boolean  @default(true)
+
+  property       Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  capturedByUser User     @relation(fields: [capturedByUserId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+}
+
+model Floor {
+  id          String @id @default(cuid())
+  propertyId  String
+  floorNumber Int
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  rooms    Room[]
+
+  @@unique([propertyId, floorNumber])
+}
+
+model Room {
+  id         String   @id @default(cuid())
+  floorId    String
+  roomNumber String
+  roomType   RoomType
+
+  floor    Floor     @relation(fields: [floorId], references: [id], onDelete: Cascade)
+  beds     Bed[]
+  bookings Booking[]
+
+  @@unique([floorId, roomNumber])
+}
+
+model Bed {
+  id       String    @id @default(cuid())
+  roomId   String
+  bedLabel String
+  status   BedStatus @default(AVAILABLE)
+
+  room      Room      @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  bookings  Booking[]
+  tenancies Tenancy[]
+
+  @@unique([roomId, bedLabel])
+  @@index([status])
+}
+
+model Booking {
+  id                String        @id @default(cuid())
+  seekerId          String
+  propertyId        String
+  bedId             String?
+  roomId            String?
+  checkInDate       DateTime
+  checkOutDate      DateTime?     // Used for Hotels
+  status            BookingStatus @default(PENDING_CONFIRMATION)
+  expiresAt         DateTime      // createdAt + 24 hours
+  confirmedByUserId String?
+  paymentOrderId    String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  seeker          User     @relation("SeekerBookings", fields: [seekerId], references: [id], onDelete: Cascade)
+  property        Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  bed             Bed?     @relation(fields: [bedId], references: [id], onDelete: SetNull)
+  room            Room?    @relation(fields: [roomId], references: [id], onDelete: SetNull)
+  confirmedByUser User?    @relation("ConfirmedByUser", fields: [confirmedByUserId], references: [id], onDelete: SetNull)
+  reviews         Review[]
+
+  @@index([propertyId, status])
+  @@index([expiresAt, status])
+}
+
+model Tenancy {
+  id              String        @id @default(cuid())
+  tenantId        String
+  propertyId      String
+  bedId           String?
+  joinDate        DateTime      @default(now())
+  lockInEndDate   DateTime?
+  noticeGivenDate DateTime?
+  kycDocUrl       String?       // Digital KYC / ID upload at check-in
+  kycVerified     Boolean       @default(false)
+  status          TenancyStatus @default(ACTIVE)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  tenant         User            @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  property       Property        @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  bed            Bed?            @relation(fields: [bedId], references: [id], onDelete: SetNull)
+  invoices       Invoice[]
+  supportTickets SupportTicket[]
+
+  @@index([propertyId, status])
+}
+
+model Invoice {
+  id                String        @id @default(cuid())
+  tenancyId         String
+  billingMonth      String        // e.g. "2026-12"
+  baseRent          Int
+  proRataDays       Int?
+  extras            Int           @default(0)
+  totalDue          Int
+  amountPaid        Int           @default(0)
+  status            InvoiceStatus @default(UNPAID)
+  paymentMode       PaymentMode?
+  collectedByUserId String?       // Audit trail for Warden cash collection
+  paidAt            DateTime?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+
+  tenancy         Tenancy  @relation(fields: [tenancyId], references: [id], onDelete: Cascade)
+  collectedByUser User?    @relation("CollectedByUser", fields: [collectedByUserId], references: [id], onDelete: SetNull)
+  reviews         Review[]
+
+  @@unique([tenancyId, billingMonth])
+  @@index([status])
+}
+
+model Review {
+  id                 String   @id @default(cuid())
+  propertyId         String
+  userId             String
+  bookingId          String?
+  invoiceId          String?
+  categoryScoresJson Json
+  createdAt          DateTime @default(now())
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  booking  Booking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  invoice  Invoice? @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+
+  @@index([propertyId])
+}
