@@ -22,29 +22,23 @@ export default function HomePage() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-[#57534E] sm:text-lg">
-          Compare verified PGs, hostels, hotels, apartments, and homes with
+          Compare verified PGs and hostels with
           every cost and rule shown upfront: monthly rent, deposit,
           registration fee, lock-in, and notice period.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/stays"
+            href="/login?callbackUrl=/stays"
             className="rounded-xl bg-[#5E6B52] px-6 py-3.5 text-sm font-semibold text-white shadow-sm hover:bg-[#4A5540] transition-all"
           >
             Explore PGs &amp; Hostels
           </Link>
           <Link
-            href="/hotels"
+            href="/partner/login"
             className="rounded-xl border border-[#D5D4CC] bg-white px-6 py-3.5 text-sm font-semibold text-[#18181B] shadow-2xs hover:border-[#5E6B52]/40 hover:bg-[#DFDFD6]/50 transition-all"
           >
-            Explore Hotels
-          </Link>
-          <Link
-            href="/apartments"
-            className="rounded-xl border border-[#D5D4CC] bg-white px-6 py-3.5 text-sm font-semibold text-[#18181B] shadow-2xs hover:border-[#5E6B52]/40 hover:bg-[#DFDFD6]/50 transition-all"
-          >
-            Apartments &amp; Homes
+            Register Your Property
           </Link>
         </div>
 
@@ -222,13 +216,8 @@ export default function HomePage() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/hotels" className="hover:text-[#5E6B52] transition-colors">
-                    Hotels &amp; Short Stays
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/apartments" className="hover:text-[#5E6B52] transition-colors">
-                    Apartments &amp; Homes
+                  <Link href="/stays" className="hover:text-[#5E6B52] transition-colors">
+                    PGs &amp; Hostels
                   </Link>
                 </li>
               </ul>

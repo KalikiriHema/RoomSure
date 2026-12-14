@@ -11,9 +11,7 @@ interface NavItem {
 const NAV_BY_ROLE: Record<Exclude<UserRole, null>, NavItem[]> = {
   SEEKER: [
     { label: "PGs & Hostels", href: "/stays" },
-    { label: "Hotels", href: "/hotels" },
-    { label: "Apartments & Homes", href: "/apartments" },
-    { label: "Dashboard", href: "/dashboard" },
+    { label: "My PG & Rents", href: "/my-stay" },
   ],
   OWNER: [
     { label: "Overview", href: "/dashboard" },
@@ -66,6 +64,43 @@ export function Navbar({ role = null }: { role?: UserRole }) {
               {item.label}
             </Link>
           ))}
+          <details className="relative">
+            <summary className="cursor-pointer list-none rounded-lg px-2.5 py-1 text-sm font-semibold text-[#5E6B52] hover:bg-[#DFDFD6]/60">
+              Demo &#9662;
+            </summary>
+            <div className="absolute right-0 mt-2 w-52 rounded-xl border border-[#D5D4CC] bg-white p-1.5 shadow-lg">
+              <Link
+                href="/stays?demo=1"
+                className="block rounded-lg px-3 py-2 text-xs font-medium text-[#18181B] hover:bg-[#EAEAE3]"
+              >
+                Stay Seeker (Browse PGs)
+              </Link>
+              <Link
+                href="/my-stay?demo=1"
+                className="block rounded-lg px-3 py-2 text-xs font-medium text-[#18181B] hover:bg-[#EAEAE3]"
+              >
+                Stay Seeker (My PG &amp; Rents)
+              </Link>
+              <Link
+                href="/dashboard?demo=1"
+                className="block rounded-lg px-3 py-2 text-xs font-medium text-[#18181B] hover:bg-[#EAEAE3]"
+              >
+                Property Owner Dashboard
+              </Link>
+              <Link
+                href="/dashboard?demo=1&role=WARDEN"
+                className="block rounded-lg px-3 py-2 text-xs font-medium text-[#18181B] hover:bg-[#EAEAE3]"
+              >
+                Building Warden Dashboard
+              </Link>
+              <Link
+                href="/admin?demo=1"
+                className="block rounded-lg px-3 py-2 text-xs font-medium text-[#18181B] hover:bg-[#EAEAE3]"
+              >
+                Super Admin Console
+              </Link>
+            </div>
+          </details>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -88,7 +123,7 @@ export function Navbar({ role = null }: { role?: UserRole }) {
                 Register Your Property
               </Link>
               <Link
-                href="/login?callbackUrl=/stays"
+                href="/stays"
                 className="rounded-xl bg-[#5E6B52] px-4 py-2 text-sm font-semibold text-white shadow-xs hover:bg-[#4A5540] transition-all"
               >
                 Find Your Stay

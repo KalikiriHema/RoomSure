@@ -123,7 +123,7 @@ export default function SeekerLoginPage() {
         </h1>
         <p className="mt-1 text-xs text-[#57534E]">
           {mode === "signin" && "Sign in with your username or email to manage your stays."}
-          {mode === "signup" && "Create your Stay Seeker account to book PGs, hostels, and homes."}
+          {mode === "signup" && "Create your Stay Seeker account to book verified PGs and hostels."}
           {mode === "forgot" && "Enter your registered email to receive a password reset token."}
           {mode === "reset" && "Enter your reset token and choose a new password."}
         </p>
@@ -351,7 +351,7 @@ export default function SeekerLoginPage() {
 
         <div className="mt-4 border-t border-[#EAEAE3] pt-4 text-center">
           <p className="text-xs text-[#57534E]">
-            Own or manage a PG, hostel, or apartment?{" "}
+            Own or manage a PG or hostel?{" "}
             <Link href="/partner/login" className="font-semibold text-[#5E6B52] hover:underline">
               Partner with Roomsure &rarr;
             </Link>

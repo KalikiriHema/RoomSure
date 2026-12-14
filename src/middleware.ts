@@ -10,12 +10,7 @@ export async function middleware(req: NextRequest) {
 
   const token = await getToken({ req, secret: process.env.NEXTAUTH_SECRET });
 
-  if (
-    pathname.startsWith("/stays") ||
-    pathname.startsWith("/hotels") ||
-    pathname.startsWith("/apartments") ||
-    pathname.startsWith("/my-stay")
-  ) {
+  if (pathname.startsWith("/my-stay")) {
     if (!token) {
       const loginUrl = new URL("/login", req.url);
       loginUrl.searchParams.set("callbackUrl", pathname);
@@ -49,9 +44,6 @@ export async function middleware(req: NextRequest) {
 
 export const config = {
   matcher: [
-    "/stays/:path*",
-    "/hotels/:path*",
-    "/apartments/:path*",
     "/my-stay/:path*",
     "/dashboard/:path*",
     "/admin/:path*",

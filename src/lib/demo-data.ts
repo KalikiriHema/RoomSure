@@ -53,26 +53,6 @@ export const DEMO_PGS = [
   },
 ];
 
-export const DEMO_HOTELS = [
-  {
-    id: "hotel-1",
-    type: "HOTEL" as const,
-    name: "GreenPark Residency",
-    area: "Indiranagar, Bengaluru",
-    liveViewers: 3,
-    nightlyTariff: 1850,
-    securityDeposit: 0,
-    registrationFee: 0,
-    checkInTime: "12:00 PM",
-    checkOutTime: "11:00 AM",
-    rooms: [
-      { id: "hr-1", label: "Floor 2 • Deluxe Room 201", status: "AVAILABLE" },
-      { id: "hr-2", label: "Floor 3 • Executive Room 304", status: "AVAILABLE" },
-    ],
-    ratings: { Cleanliness: 4.8, "Wi-Fi": 4.6, "Staff Behavior": 4.7, "Photo Accuracy": 4.9 },
-  },
-];
-
 export const DEMO_SEEKER_STAY = {
   propertyName: "Sri Sai Men's PG",
   area: "Koramangala, Bengaluru",
@@ -83,6 +63,26 @@ export const DEMO_SEEKER_STAY = {
   noticePeriodDays: 30,
   wardenName: "Ramesh Gowda",
   wardenPhone: "+91 98450 11223",
+  bookings: [
+    {
+      id: "BK-2026-409",
+      propertyName: "UrbanNest Co-Live",
+      area: "Indiranagar, Bengaluru",
+      bedLabel: "Floor 3 • Studio 302 • Bed A",
+      checkInDate: "01 Jan 2027",
+      status: "PENDING_CONFIRMATION" as const,
+      expiresIn: "18 hrs remaining",
+    },
+    {
+      id: "BK-2026-312",
+      propertyName: "Sri Sai Men's PG",
+      area: "Koramangala, Bengaluru",
+      bedLabel: "Floor 1 • Room 101 • Bed B",
+      checkInDate: "01 Oct 2026",
+      status: "CONFIRMED" as const,
+      expiresIn: null,
+    },
+  ],
   invoices: [
     {
       id: "INV-2026-12",
@@ -117,27 +117,3 @@ export const DEMO_SEEKER_STAY = {
   ],
 };
 
-export const DEMO_APARTMENTS_AND_HOUSES = [
-  {
-    id: "apt-1",
-    type: "APARTMENT" as const,
-    title: "2BHK Semi-Furnished Flat • Indiranagar",
-    rent: 26000,
-    maintenance: 2500,
-    deposit: 100000,
-    lockInMonths: 11,
-    noticeDays: 60,
-    crowd: "Families & Working Professionals",
-  },
-  {
-    id: "house-1",
-    type: "INDIVIDUAL_HOUSE" as const,
-    title: "1BHK Independent House • BTM Layout",
-    rent: 15500,
-    maintenance: 0,
-    deposit: 50000,
-    lockInMonths: 6,
-    noticeDays: 30,
-    crowd: "Couples & Small Families",
-  },
-];

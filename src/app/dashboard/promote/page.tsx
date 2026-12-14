@@ -70,7 +70,7 @@ export default function PromotePage() {
           <div className="rounded-2xl border border-[#D5D4CC] bg-[#DFDFD6]/30 p-6">
             <h3 className="text-lg font-bold text-[#18181B]">Featured Stay Boost</h3>
             <p className="mt-1 text-sm text-[#57534E]">
-              Pin your PG or Hotel to the top of student/professional searches in your area.
+              Pin your PG or hostel to the top of student/professional searches in your area.
             </p>
             <button
               onClick={() => setFeaturedActive((v) => !v)}

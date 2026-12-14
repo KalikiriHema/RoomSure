@@ -30,9 +30,9 @@ const FAQ_ITEMS: FaqItem[] = [
       "Only guests and residents who have booked or paid rent through Roomsure can submit ratings, ensuring every review is payment-verified.",
   },
   {
-    question: "Can property owners register their PG, hostel, or hotel on Roomsure?",
+    question: "Can property owners register their PG or hostel on Roomsure?",
     answer:
-      "Yes. Property owners can sign up on Roomsure, select the Property Owner role, and register their PGs, hostels, hotels, apartments, or homes for free to manage beds, live photos, and monthly rent.",
+      "Yes. Property owners can sign up on Roomsure, select the Property Owner role, and register their PGs or hostels for free to manage beds, live photos, and monthly rent.",
   },
 ];
 

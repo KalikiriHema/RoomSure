@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans, IBM_Plex_Mono } from "next/font/google";
 import { MobileBottomNav } from "@/components/MobileBottomNav";
+import { GoogleOneTap } from "@/components/GoogleOneTap";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -23,7 +24,7 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: "Roomsure — Trust-First Stay Booking",
-  description: "Book verified PGs, Hostels, Hotels, Apartments & Individual Houses with upfront rules and zero hidden charges.",
+  description: "Book verified PGs & Hostels with upfront rules, live-camera verification, and zero hidden charges.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-[#EAEAE3] text-[#18181B] font-sans pb-14 md:pb-0">
         {children}
+        <GoogleOneTap />
         <MobileBottomNav />
       </body>
     </html>

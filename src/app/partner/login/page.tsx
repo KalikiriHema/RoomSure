@@ -172,9 +172,9 @@ export default function PartnerLoginPage() {
           )}
 
           <div>
-            <label className="block text-xs font-semibold text-[#18181B]">Phone Number</label>
+            <label className="block text-xs font-semibold text-[#18181B]">Email</label>
             <input
-              type="tel"
+              type="email"
               required
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
@@ -209,6 +209,16 @@ export default function PartnerLoginPage() {
           </button>
         </form>
 
+        <div className="mt-4">
+          <button
+            type="button"
+            onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
+            className="w-full cursor-pointer rounded-xl border border-[#D5D4CC] bg-white py-2.5 text-xs font-semibold text-[#18181B] transition-colors hover:bg-[#F5F5F0]"
+          >
+            Continue with Google
+          </button>
+        </div>
+
         <div className="mt-6 border-t border-[#EAEAE3] pt-4">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#57534E]">
             Quick Demo Access
@@ -240,7 +250,7 @@ export default function PartnerLoginPage() {
 
         <div className="mt-4 border-t border-[#EAEAE3] pt-4 text-center">
           <p className="text-xs text-[#57534E]">
-            Looking for a PG, hostel, or apartment?{" "}
+            Looking for a PG or hostel?{" "}
             <Link href="/login" className="font-semibold text-[#5E6B52] hover:underline">
               Stay Seeker Sign In &rarr;
             </Link>

@@ -173,6 +173,48 @@ export default function MyStayPage() {
           </div>
         </section>
 
+        {/* Booking Requests & Status */}
+        <section className="rounded-2xl border border-[#D5D4CC] bg-white p-6 shadow-xs">
+          <h3 className="font-display text-lg font-semibold text-[#18181B]">
+            Booking Requests &amp; Status
+          </h3>
+          <p className="mt-1 text-xs text-[#57534E]">
+            Track your PG booking requests and 24-hour owner confirmation windows.
+          </p>
+
+          <div className="mt-4 divide-y divide-[#EAEAE3]">
+            {stay.bookings.map((bk) => (
+              <div
+                key={bk.id}
+                className="flex flex-wrap items-center justify-between gap-4 py-3.5"
+              >
+                <div>
+                  <p className="text-sm font-semibold text-[#18181B]">{bk.propertyName}</p>
+                  <p className="text-xs text-[#57534E]">
+                    {bk.id} • {bk.bedLabel} • Check-in {bk.checkInDate}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  {bk.expiresIn && (
+                    <span className="text-[11px] font-medium text-amber-700">
+                      {bk.expiresIn}
+                    </span>
+                  )}
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                      bk.status === "CONFIRMED"
+                        ? "bg-emerald-100 text-emerald-800"
+                        : "bg-amber-100 text-amber-800"
+                    }`}
+                  >
+                    {bk.status === "CONFIRMED" ? "CONFIRMED" : "PENDING CONFIRMATION"}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Rent Invoices & Receipts */}
         <section className="rounded-2xl border border-[#D5D4CC] bg-white p-6 shadow-xs">
           <h3 className="font-display text-lg font-semibold text-[#18181B]">

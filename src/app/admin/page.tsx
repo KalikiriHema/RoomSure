@@ -11,7 +11,7 @@ type AuditCategory = "ALL" | "VERIFICATION" | "PAYOUT" | "SYSTEM";
 interface PropertyVerification {
   id: string;
   name: string;
-  type: "Apartment" | "Hotel" | "Short Stay";
+  type: "Men's PG" | "Women's PG" | "Co-Live PG";
   owner: string;
   city: string;
   submittedAt: string;
@@ -43,7 +43,7 @@ const INITIAL_VERIFICATIONS: PropertyVerification[] = [
   {
     id: "PROP-1042",
     name: "Sri Sai Men's PG",
-    type: "Apartment",
+    type: "Men's PG",
     owner: "Suresh Reddy",
     city: "Bengaluru, KA",
     submittedAt: "2026-12-09 09:14 IST",
@@ -52,8 +52,8 @@ const INITIAL_VERIFICATIONS: PropertyVerification[] = [
   },
   {
     id: "PROP-1043",
-    name: "GreenView Boutique Hotel",
-    type: "Hotel",
+    name: "GreenView Co-Live PG",
+    type: "Co-Live PG",
     owner: "Ananya Rao",
     city: "Hyderabad, TS",
     submittedAt: "2026-12-09 11:02 IST",
@@ -63,7 +63,7 @@ const INITIAL_VERIFICATIONS: PropertyVerification[] = [
   {
     id: "PROP-1039",
     name: "Oakhaven Loft #4B",
-    type: "Short Stay",
+    type: "Women's PG",
     owner: "Nadia Al-Mansoor",
     city: "Portland, OR",
     submittedAt: "2026-12-08 17:45 UTC",
@@ -76,7 +76,7 @@ const INITIAL_PAYOUTS: PayoutItem[] = [
   {
     id: "PAY-8821",
     hostName: "Marcus Thorne",
-    propertyName: "Cedar & Stone Boutique Hotel",
+    propertyName: "Cedar & Stone Men's PG",
     amountUsd: 4820,
     scheduledDate: "2026-12-10",
     holdReason: "Pending hospitality license verification",

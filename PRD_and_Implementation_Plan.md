@@ -111,3 +111,22 @@ An **Owner** can manage multiple properties/buildings under one login and assign
 ### Phase 3: Growth & Ads
 * **Build:** Paid owner subscription plans, Featured Stay Promotions, and Local Business Ads.
 * **Periodic Testing:** A/B test featured listing conversion rates and local business ad clicks.
+
+
+---
+
+## Updated Implementation Status & Next Steps (PGs & Hostels Focus)
+
+### Completed
+- **Domain Focus:** Scoped exclusively to **PGs & Hostels** (removed Hotels, Apartments, and Individual Houses).
+- **Separated Auth Portals:**
+  - **Stay Seekers (`/login`):** Username/Email + Password (`scrypt`), Forgot/Reset Password (`/api/v1/auth/forgot-password`, `/api/v1/auth/reset-password`), Google OAuth 2.0, Deferred Auth (`GoogleOneTap`), and Demo Stay Seeker.
+  - **Property Partners (`/partner/login`):** Dedicated Owner & Warden onboarding (`/api/v1/partner/register`, `/api/v1/partner/properties`) + Demo Owner, Warden, and Admin.
+- **Stay Seeker Portal (`/stays` & `/my-stay`):** PG discovery, active tenancy summary, UPI rent payment, downloadable receipts, move-out notice, and maintenance tickets.
+- **SOLID Backend & Resilience (`/api/v1/`):** Standardized responses & global exception handling (`withApiHandler`), RBAC (`hasPermission`, `verifyPropertyAccess`), AES-256-GCM field encryption, immutable audit logging (`.roomsure-audit.jsonl`), idempotency keys, sliding-window rate limiting, retry with exponential backoff, and HMAC-SHA256 webhook verification.
+
+### Next Steps
+1. **Sync Neon Postgres:** Run `npx prisma db push` (or apply `prisma_schema.sql` in Neon SQL Editor) once DNS/network access to `neon.tech` is available.
+2. **Razorpay Integration:** Wire `/my-stay` and `POST /api/v1/bookings` to Razorpay Checkout + `/api/v1/webhooks/payments`.
+3. **Live Dashboards:** Connect `/dashboard` and `/admin` to live Prisma-backed `/api/v1/` endpoints (keeping `?demo=1` for demos).
+4. **Pre-Deployment:** Switch Owner/Warden auth to Mobile Number + OTP.

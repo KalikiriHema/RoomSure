@@ -258,11 +258,8 @@ export default function StaysPage() {
             <Link href="/stays?demo=true" className="text-white underline decoration-[#DFDFD6] underline-offset-4">
               PGs &amp; Hostels
             </Link>
-            <Link href="/hotels?demo=true" className="text-[#EAEAE3] hover:text-white">
-              Hotels
-            </Link>
-            <Link href="/apartments?demo=true" className="text-[#EAEAE3] hover:text-white">
-              Apartments &amp; Houses
+            <Link href="/my-stay?demo=1" className="text-[#EAEAE3] hover:text-white">
+              My PG &amp; Rents
             </Link>
           </div>
           <span className="rounded bg-[#DFDFD6] px-2.5 py-0.5 text-xs font-semibold text-[#18181B]">
